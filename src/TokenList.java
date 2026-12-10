@@ -1,17 +1,17 @@
 public class TokenList {
-    private class Node {
+    private class TokenNode {
         Token token;
-        Node next;
+        TokenNode next;
 
         // Constructor
-        public Node(Token token) {
+        public TokenNode(Token token) {
             this.token = token;
             this.next = null;
         }
     }
 
-    private Node head;
-    private Node tail;
+    private TokenNode head;
+    private TokenNode tail;
     private int size;
 
     public TokenList() {
@@ -22,7 +22,7 @@ public class TokenList {
 
     public void addToken(Token token) {
 
-        Node newNode = new Node(token);
+        TokenNode newNode = new TokenNode(token);
 
         if (head == null) {
             head = newNode;
@@ -38,7 +38,7 @@ public class TokenList {
 
     public Token searchByID(String tokenID) {
 
-        Node current = head;
+        TokenNode current = head;
 
         while (current != null) {
 
@@ -58,8 +58,8 @@ public class TokenList {
             return false;
         }
 
-        Node current = head;
-        Node previous = null;
+        TokenNode current = head;
+        TokenNode previous = null;
 
         while (current != null) {
 
@@ -106,7 +106,7 @@ public class TokenList {
         return head == null;
     }
 
-    public Node getHead() {
+    public TokenNode getHead() {
         return head;
     }
 
@@ -116,7 +116,7 @@ public class TokenList {
             return;
         }
 
-        Node current = head;
+        TokenNode current = head;
 
         while (current != null) {
             current.token.displayToken();
