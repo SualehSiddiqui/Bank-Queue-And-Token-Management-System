@@ -98,6 +98,24 @@ public class TokenList {
         return false;
     }
 
+
+    // Get a token using its index
+    public Token getTokenAt(int index) {
+
+        if (index < 0 || index >= size) {
+            return null;
+        }
+
+        TokenNode current = head;
+
+        for (int i = 0; i < index; i++) {
+            current = current.next;
+        }
+
+        return current.token;
+    }
+
+
     public int getSize() {
         return size;
     }

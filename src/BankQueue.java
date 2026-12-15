@@ -68,6 +68,77 @@ public class BankQueue {
         return -1;
     }
 
+    // Insert a token at a specific position (1-based)
+    public void enqueueAtPosition(Token token, int position) {
+
+        QueueNode newNode = new QueueNode(token);
+
+        if (front == null || position <= 1) {
+
+            newNode.next = front;
+            front = newNode;
+
+            if (rear == null) {
+                rear = newNode;
+            }
+
+            size++;
+            return;
+        }
+
+        QueueNode current = front;
+        int currentPosition = 1;
+
+        while (current.next != null &&
+                currentPosition < position - 1) {
+
+            current = current.next;
+            currentPosition++;
+        }
+
+        newNode.next = current.next;
+        current.next = newNode;
+
+        if (newNode.next == null) {
+            rear = newNode;
+        }
+
+        size++;
+    }
+
+    // Remove a token by ID and return its original position
+    public int removeByID(String tokenID) {
+
+        QueueNode current = front;
+        QueueNode previous = null;
+        int position = 1;
+
+        while (current != null) {
+
+            if (current.token.getTokenID().equalsIgnoreCase(tokenID)) {
+
+                if (previous == null) {
+                    front = current.next;
+                } else {
+                    previous.next = current.next;
+                }
+
+                if (current == rear) {
+                    rear = previous;
+                }
+
+                size--;
+                return position;
+            }
+
+            previous = current;
+            current = current.next;
+            position++;
+        }
+
+        return -1;
+    }
+
     public boolean isEmpty() {
         return front == null;
     }
